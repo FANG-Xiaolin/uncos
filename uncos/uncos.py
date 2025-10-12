@@ -637,6 +637,7 @@ class UncOS:
         with torch.no_grad():
             masks = [MaskWrapper(m) for m in self.mask_generator.generate(rgb_im)]
         if pointcloud is not None:
+            pointcloud[np.isnan(pointcloud)] = 0.
             masks = self.filter_mask_depth(masks, pointcloud)
         masks = self.filter_mask_excludemask(masks, exclude_mask=table_or_background_mask.astype(bool))
         if pointcloud is not None:
