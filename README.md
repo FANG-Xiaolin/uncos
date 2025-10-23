@@ -75,7 +75,7 @@ To retrieve the most likely hypothesis from UncOS.
 
 ``` 
 # rgb_image:        rgb image in 0-255. (H x W x 3) np.uint8.
-# pcd:              point cloud in camera frame or world frame. (H x W x 3) np.float32.
+# pcd:              point cloud in camera frame or world frame. (H x W x 3) np.float32. In meters.
 
 from uncos import UncOS
 uncos = UncOS()
